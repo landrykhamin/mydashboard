@@ -1,0 +1,96 @@
+/* src/index.css */
+
+/* These three lines are essential for Tailwind CSS to work */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables (optional, but good for consistency) */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+
+  --dark-bg: #2c3e50;
+  --light-bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --border-color: #e0e0e0;
+
+  --text-color: #343a40;
+  --text-light: #6c757d;
+
+  --sidebar-bg: #34495e;
+  --sidebar-hover: #2c3e50;
+
+  --font-family-sans: 'Inter', sans-serif;
+
+  --spacing-unit: 1rem;
+  --border-radius: 0.5rem;
+  --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Base Body Styles */
+body {
+  font-family: var(--font-family-sans);
+  margin: 0;
+  padding: 0;
+  /* Use Tailwind classes for background/text color if preferred,
+     or keep these global defaults if they suit your design system */
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased; /* For smoother font rendering */
+  -moz-osx-font-smoothing: grayscale; /* For smoother font rendering */
+}
+
+/* Remove default link underlines and list styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Specific styling for chart containers */
+.chart-container {
+  position: relative;
+  height: 300px; /* Fixed height for consistent chart sizing */
+  width: 100%;
+}
+
+/* Utility classes for status badges (using @apply for cleaner code) */
+.status {
+  @apply inline-block px-2 py-1 rounded-md text-sm font-semibold capitalize;
+}
+.status.active {
+  @apply bg-success-green text-white;
+}
+.status.inactive {
+  @apply bg-secondary-gray text-white;
+}
+
+/* Global scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-bg);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a8a8a8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
